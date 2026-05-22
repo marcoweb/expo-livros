@@ -11,7 +11,7 @@ import { LivroInput } from "../types/livroInput";
 //     "http://192.168.1.26:3000" :
 //     "http://localhost:3000";
 
-const API_BASE_URL = "http://192.168.1.26:3000";
+const API_BASE_URL = "http://192.168.1.24:3000";
 
 async function request<T>(path: string, init? : RequestInit): Promise<T> {
     const response = await fetch(

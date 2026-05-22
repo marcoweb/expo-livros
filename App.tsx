@@ -1,9 +1,13 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { getHealth } from './services/api';
+
+import { styles } from './components/styles';
+
+import { ApiStatusCard } from './components/ApiStatusCard';
 
 export default function App() {
   const [healthStatus, setHealthStatus] = useState("Carregando...")
@@ -29,22 +33,11 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView>
-        <View>
-          <Text>Conexão com API</Text>
-          <View>
-            <Text>status: {healthStatus}</Text>
-          </View>
-        </View>
+        <ApiStatusCard healthStatus={healthStatus} />
+
+        <Text style={styles.title}>Catalogo de Livros</Text>
+
       </SafeAreaView>
     </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
