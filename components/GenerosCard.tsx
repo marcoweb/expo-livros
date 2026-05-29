@@ -18,5 +18,25 @@ export function GenerosCard({
     onSelectGenero,
     onAskDeleteGenero
 } : GenerosCardProps) {
-    
+    return (
+        <View style={styles.card}>
+            <Text style={styles.sectionTitle}>Generos</Text>
+            <View style={styles.chipGroup}>
+                {generos.map((genero) => {
+                    const selected = genero.id === selectedGeneroId;
+                    const pending = deletindgeneroId == genero.id;
+
+                    return (
+                        <Pressable
+                            style={styles.chip}
+                            onPress={() => onSelectGenero(genero.id)}
+                            onLongPress={() => onAskDeleteGenero(genero)}
+                            delayLongPress={350}>
+                            <Text>{genero.nome}</Text>
+                        </Pressable>
+                    );
+                })}
+            </View>
+        </View>
+    );
 };

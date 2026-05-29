@@ -18,5 +18,20 @@ export const styles = StyleSheet.create({
         color: "#1f2937",
         fontSize: 28,
         fontWeight: "800"
+    },
+    sectionTitle: {
+        color: "#1f2937",
+        fontSize: 14
+    },
+    chipGroup: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        gap: 10
+    },
+    chip: {
+        backgroundColor: "#efe6d8",
+        borderRadius: 999,
+        paddingHorizontal: 14,
+        paddingVertical: 10
     }
 });
